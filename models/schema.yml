@@ -1,0 +1,65 @@
+# SOURCES AND MODELS CAN GO IN TWO DIFFEENT .YML FILES - TYPICALLY STANDARD PRACTICE
+
+# sources:
+#   - name: raw
+#     tables:
+#       - name: job_postings
+#         description: One row per job_posting scrape, raw from the pipeline.
+#         config:
+#           external_location: '../data/raw/raw_job_postings*.parquet'
+
+# These lines of code give description to each column on the GUI that is ulled up with 'duckdb -ui ../data/dev.duckdb' command. This is a form of documentation because other developers can and will use this on GUI/UI to better understand what each columns purpose is.
+
+models:
+  - name: job_postings #  Must match the filename of a model -- including case sensitivity.
+    description: Cleaned postings;
+    config: 
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: The scraper's posting id; re-scraped postings.
+      - name: job_title
+        description: Posting title as scraped.
+      - name: company_name
+        description: Emploer name as scraped.
+      - name: job_location
+        description: Posting location as scraped.
+      - name: job_via
+        description: Posting platform as scraped via "LinkedIn".
+      - name: job_schedule_type
+        description: Schedule as posted.
+      - name: job_work_from_home
+        description: True when posting is flagged remote.
+      - name: search_date
+        description: Scarpe day.
+      - name: search_term 
+        description: Role the scraper searched for.
+
+  - name: jobs_per_months
+    description:  Monthly posting counts by role. 
+    config: 
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Posting month, truncated from search_date.
+      - name: role
+        description: Search role(search_term).
+      - name: positings
+        description: Postings counted for the role that month.
+
+  - name: top_locations
+    description: Top 10 locations by posting count.
+    config: 
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: Posting location; the grain. (2472 null-locations)
+      - name: postings
+        description: Postings counted for the location.
+      
